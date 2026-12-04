@@ -11,14 +11,12 @@ Disclaimer: This is not an official rule. It is a community effort to predict th
 1st shard event start
 
 - Black Shard: 1:50, 2:10
-- Red Shard: 2:20, 3:30, 7:40
+- Red Shard: 2:20, 3:30, 1:40
 
 > Note: Start time is when the shard will appear on the gate. Landing time is 8 minutes and 40 seconds after the start time.
 
-Shard for 4 hours, 3 times a day every
-
-- Black Shard: 8 hours
-- Red Shard: 6 hours
+Black Shard: 3 times a day, last for 4 hours each, every 8 hours
+Red Shard: 4 times a day, last 3 hours each, every 6 hours
 
 ### Shard Eruption Location
 
@@ -47,7 +45,7 @@ Shard for 4 hours, 3 times a day every
   - 2:10 every 4 days from 2nd of every month
   - 1:50 every 4 days from 4th of every month
 - Red Shard
-  - 7:40 every 6 days from 1st of every month
+  - 1:40 every 6 days from 1st of every month
   - 2:20 every 6 days from 3rd of every month
   - 3:30 every 6 days from 5th of every month
 
@@ -55,11 +53,11 @@ Shard for 4 hours, 3 times a day every
 
 12 days cycle from the 1st of every month
 
-7:40, 2:10, 2:20, 1:50, 3:30, 2:10, 7:40, 1:50, 2:20, 2:10, 3:30, 1:50
+1:40, 2:10, 2:20, 1:50, 3:30, 2:10, 1:40, 1:50, 2:20, 2:10, 3:30, 1:50
 
 ## Step 2: Location of Shard
 
-| Realm     | 1:50             | 2:10             | 7:40              | 2:20              | 3:30              |
+| Realm     | 1:50             | 2:10             | 1:40              | 2:20              | 3:30              |
 | --------- | ---------------- | ---------------- | ----------------- | ----------------- | ----------------- |
 | Prairie   | Butterfly Field  | Village Islands  | Cave              | Bird Nest         | Sanctuary Island  |
 | Forest    | Forest Brook     | Boneyard         | Forest Garden     | Treehouse         | Elevated Clearing |
@@ -73,7 +71,7 @@ Shard will not land on the following day of the week:
 
 - 1:50 : Sat, Sun
 - 2:10 : Sun, Mon
-- 7:40 : Mon, Tue
+- 1:40 : Mon, Tue
 - 2:20 : Tue, Wed
 - 3:30 : Wed, Thu
 
