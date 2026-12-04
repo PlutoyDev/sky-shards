@@ -5,7 +5,9 @@ import type { Override } from './remoteConfig';
 // const earlySkyOffset = Duration.fromObject({ minutes: -32, seconds: -10 }); //after start
 // const eruptionOffset = Duration.fromObject({ minutes: 7 }); //after start
 const landOffset = Duration.fromObject({ minutes: 8, seconds: 40 }); //after start
-const endOffset = Duration.fromObject({ hours: 4 }); //after start
+// Fixes for #92: end offset changes seems to be affecting red shard only
+const blackShardEndOffset = Duration.fromObject({ hours: 4 }); //after start
+const redShardEndOffset = Duration.fromObject({ hours: 3 }); //after start
 
 const blackShardInterval = Duration.fromObject({ hours: 8 });
 const redShardInterval = Duration.fromObject({ hours: 6 });
@@ -20,6 +22,9 @@ interface ShardConfig {
   // maps: [string, string, string, string, string];
   maps: [Areas, Areas, Areas, Areas, Areas];
   defRewardAC?: number;
+  // Fixes for #92: added config for numOccurance and endOffset
+  numOccurance: number;
+  endOffset: Duration;
 }
 
 const shardsInfo = [
@@ -32,6 +37,8 @@ const shardsInfo = [
     }),
     // maps: ['Butterfly Field', 'Forest Brook', 'Ice Rink', 'Broken Temple', 'Starlight Desert'],
     maps: ['prairie.butterfly', 'forest.brook', 'valley.rink', 'wasteland.temple', 'vault.starlight'],
+    numOccurance: 3,
+    endOffset: blackShardEndOffset,
   },
   {
     noShardWkDay: [7, 1], //Sun;Mon
@@ -42,17 +49,21 @@ const shardsInfo = [
     }),
     // maps: ['Village Islands', 'Boneyard', 'Ice Rink', 'Battlefield', 'Starlight Desert'],
     maps: ['prairie.village', 'forest.boneyard', 'valley.rink', 'wasteland.battlefield', 'vault.starlight'],
+    numOccurance: 3,
+    endOffset: blackShardEndOffset,
   },
   {
     noShardWkDay: [1, 2], //Mon;Tue
     interval: redShardInterval,
     offset: Duration.fromObject({
-      hours: 7,
+      hours: 1,
       minutes: 40,
     }),
     // maps: ['Cave', 'Forest Garden', 'Village of Dreams', 'Graveyard', 'Jellyfish Cove'],
     maps: ['prairie.cave', 'forest.end', 'valley.dreams', 'wasteland.graveyard', 'vault.jelly'],
     defRewardAC: 2,
+    numOccurance: 4,
+    endOffset: redShardEndOffset,
   },
   {
     noShardWkDay: [2, 3], //Tue;Wed
@@ -64,6 +75,8 @@ const shardsInfo = [
     // maps: ['Bird Nest', 'Treehouse', 'Village of Dreams', 'Crabfield', 'Jellyfish Cove'],
     maps: ['prairie.bird', 'forest.tree', 'valley.dreams', 'wasteland.crab', 'vault.jelly'],
     defRewardAC: 2.5,
+    numOccurance: 4,
+    endOffset: redShardEndOffset,
   },
   {
     noShardWkDay: [3, 4], //Wed;Thu
@@ -75,6 +88,8 @@ const shardsInfo = [
     // maps: ['Sanctuary Island', 'Elevated Clearing', 'Hermit valley', 'Forgotten Ark', 'Jellyfish Cove'],
     maps: ['prairie.island', 'forest.sunny', 'valley.hermit', 'wasteland.ark', 'vault.jelly'],
     defRewardAC: 3.5,
+    numOccurance: 4,
+    endOffset: redShardEndOffset,
   },
 ] satisfies ShardConfig[];
 
@@ -114,7 +129,8 @@ export function getShardInfo(date: DateTime, override?: Override) {
   const isRed = override?.isRed ?? dayOfMth % 2 === 1;
   const realmIdx = override?.realm ?? (dayOfMth - 1) % 5;
   const infoIndex = override?.group ?? (dayOfMth % 2 === 1 ? (((dayOfMth - 1) / 2) % 3) + 2 : (dayOfMth / 2) % 2);
-  const { noShardWkDay, interval, offset, maps, defRewardAC } = shardsInfo[infoIndex];
+  // Fixes for #92: added config for numOccurance and endOffset
+  const { noShardWkDay, interval, offset, maps, defRewardAC, numOccurance, endOffset } = shardsInfo[infoIndex];
   const hasShard = override?.hasShard ?? !noShardWkDay.includes(dayOfWk);
   const map = override?.map ?? maps[realmIdx];
   const rewardAC = isRed ? overrideRewardAC[map] ?? defRewardAC : undefined;
@@ -124,7 +140,8 @@ export function getShardInfo(date: DateTime, override?: Override) {
   if (dayOfWk === 7 && today.isInDST !== firstStart.isInDST) {
     firstStart = firstStart.plus({ hours: firstStart.isInDST ? -1 : 1 });
   }
-  const occurrences = Array.from({ length: 3 }, (_, i) => {
+  // Fixes for #92: change length to based on config
+  const occurrences = Array.from({ length: numOccurance }, (_, i) => {
     const start = firstStart.plus(interval.mapUnits(x => x * i));
     const land = start.plus(landOffset);
     const end = start.plus(endOffset);
