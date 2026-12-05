@@ -142,12 +142,12 @@ export const ShardInfoSection = forwardRef<HTMLDivElement, ShardInfoSectionProps
       </p>
       {!legTimeline && (
         <>
-          <small className='mb-1 flex flex-col flex-nowrap gap-1'>
+          <small className='my-1 flex flex-col flex-nowrap gap-1'>
             {
               // Shard Time
               info.occurrences.map(({ land, end }, i) => (
                 <p key={`time.${i}`}>
-                  <span className='font-mono'>{['1st', '2nd', '3rd', '4th'][i]}: </span>
+                  <span className='font-mono'>#{i}: </span>
                   <ClockNow time={land} strikeThroughPast showLocal /> -{' '}
                   <ClockNow time={end} strikeThroughPast showLocal />
                 </p>
