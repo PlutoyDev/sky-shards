@@ -15,10 +15,22 @@ Disclaimer: This is not an official rule. It is a community effort to predict th
 
 > Note: Start time is when the shard will appear on the gate. Landing time is 8 minutes and 40 seconds after the start time.
 
-Black Shard: 3 times a day, last for 4 hours each, every 8 hours
-Red Shard: 4 times a day, last 3 hours each, every 6 hours
+⚫ Black Shard
 
-### Shard Eruption Location
+- 3 times daily
+- Each shard lasts 4 hours
+- 8 hours between each shard
+
+🔴 Red Shard
+
+- 4 times daily
+- Each shard lasts 3 hours
+- With the following start times
+  - days 1/7/… of each month: 01:38, 07:38, 13:38, 19:38
+  - days 3/9/… of each month: 02:28, 08:28, 14:28, 19:28
+  - days 5/11/… of each month: 03:38, 09:38, 15:38, 19:38
+
+## Shard Eruption Location
 
 - Black Shard:
   - Prairie: Village Islands, Butterfly Field
