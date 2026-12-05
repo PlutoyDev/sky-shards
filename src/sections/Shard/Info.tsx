@@ -147,7 +147,7 @@ export const ShardInfoSection = forwardRef<HTMLDivElement, ShardInfoSectionProps
               // Shard Time
               info.occurrences.map(({ land, end }, i) => (
                 <p key={`time.${i}`}>
-                  <span className='font-mono'>#{i}: </span>
+                  <span className='font-mono'>#{i + 1}: </span>
                   <ClockNow time={land} strikeThroughPast showLocal /> -{' '}
                   <ClockNow time={end} strikeThroughPast showLocal />
                 </p>
