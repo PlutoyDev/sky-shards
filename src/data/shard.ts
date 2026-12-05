@@ -9,13 +9,6 @@ const landOffset = Duration.fromObject({ minutes: 8, seconds: 40 }); //after sta
 const blackShardEndOffset = Duration.fromObject({ hours: 4 }); //after start
 const redShardEndOffset = Duration.fromObject({ hours: 3 }); //after start
 
-const blackShardInterval = Duration.fromObject({ hours: 8 });
-// Fixes for #92 [comment](https://github.com/PlutoyDev/sky-shards/issues/92#issuecomment-7415912272)
-// red shard can varies in interval
-const sixHourInterval = Duration.fromObject({ hours: 6 });
-const fiveHourInterval = Duration.fromObject({ hours: 5 });
-const fourHourInterval = Duration.fromObject({ hours: 4 });
-
 const realms = ['prairie', 'forest', 'valley', 'wasteland', 'vault'] as const;
 type Areas = keyof Translation['skyMaps'];
 
