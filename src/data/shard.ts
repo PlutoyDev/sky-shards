@@ -10,7 +10,11 @@ const blackShardEndOffset = Duration.fromObject({ hours: 4 }); //after start
 const redShardEndOffset = Duration.fromObject({ hours: 3 }); //after start
 
 const blackShardInterval = Duration.fromObject({ hours: 8 });
-const redShardInterval = Duration.fromObject({ hours: 6 });
+// Fixes for #92 [comment](https://github.com/PlutoyDev/sky-shards/issues/92#issuecomment-7415912272)
+// red shard can varies in interval
+const sixHourInterval = Duration.fromObject({ hours: 6 });
+const fiveHourInterval = Duration.fromObject({ hours: 5 });
+const fourHourInterval = Duration.fromObject({ hours: 4 });
 
 const realms = ['prairie', 'forest', 'valley', 'wasteland', 'vault'] as const;
 type Areas = keyof Translation['skyMaps'];
@@ -18,7 +22,7 @@ type Areas = keyof Translation['skyMaps'];
 interface ShardConfig {
   noShardWkDay: number[];
   offset: Duration;
-  interval: Duration;
+  interval: Duration | Duration[];
   // maps: [string, string, string, string, string];
   maps: [Areas, Areas, Areas, Areas, Areas];
   defRewardAC?: number;
@@ -54,7 +58,7 @@ const shardsInfo = [
   },
   {
     noShardWkDay: [1, 2], //Mon;Tue
-    interval: redShardInterval,
+    interval: sixHourInterval,
     offset: Duration.fromObject({
       hours: 1,
       minutes: 40,
@@ -67,7 +71,7 @@ const shardsInfo = [
   },
   {
     noShardWkDay: [2, 3], //Tue;Wed
-    interval: redShardInterval,
+    interval: [sixHourInterval, sixHourInterval, sixHourInterval, fiveHourInterval],
     offset: Duration.fromObject({
       hours: 2,
       minutes: 20,
@@ -80,7 +84,7 @@ const shardsInfo = [
   },
   {
     noShardWkDay: [3, 4], //Wed;Thu
-    interval: redShardInterval,
+    interval: [sixHourInterval, sixHourInterval, sixHourInterval, fourHourInterval],
     offset: Duration.fromObject({
       hours: 3,
       minutes: 30,
@@ -142,7 +146,9 @@ export function getShardInfo(date: DateTime, override?: Override) {
   }
   // Fixes for #92: change length to based on config
   const occurrences = Array.from({ length: numOccurance }, (_, i) => {
-    const start = firstStart.plus(interval.mapUnits(x => x * i));
+    // Fixes for #92: configurable inconsistent interval
+    const nextInterval = Array.isArray(interval) ? interval.at(i) ?? interval[0] : interval;
+    const start = firstStart.plus(nextInterval.mapUnits(x => x * i));
     const land = start.plus(landOffset);
     const end = start.plus(endOffset);
     return { start, land, end };
