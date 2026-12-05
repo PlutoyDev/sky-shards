@@ -142,22 +142,15 @@ export const ShardInfoSection = forwardRef<HTMLDivElement, ShardInfoSectionProps
       </p>
       {!legTimeline && (
         <>
-          <small className='grid grid-flow-row-dense grid-cols-3 grid-rows-[auto_auto] place-items-center gap-x-2 lg:gap-x-8 tall:max-md:grid-flow-col-dense tall:max-md:grid-cols-[auto_auto] tall:max-md:grid-rows-3 tall:max-md:gap-y-2'>
-            {
-              // Shard Ordinals
-              Array.from({ length: 3 }, (_, i) => (
-                <span key={`ordinal.${i}`} className='font-semibold'>
-                  {t(`shard:ordinal.${i as 0 | 1 | 2}`)}
-                </span>
-              ))
-            }
+          <small className='mb-1 flex flex-col flex-nowrap gap-1'>
             {
               // Shard Time
               info.occurrences.map(({ land, end }, i) => (
-                <span key={`time.${i}`}>
+                <p key={`time.${i}`}>
+                  <span className='font-mono'>{['1st', '2nd', '3rd', '4th'][i]}: </span>
                   <ClockNow time={land} strikeThroughPast showLocal /> -{' '}
                   <ClockNow time={end} strikeThroughPast showLocal />
-                </span>
+                </p>
               ))
             }
           </small>
