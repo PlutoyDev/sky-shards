@@ -28,7 +28,9 @@ export function ShardCountdownSection({ info }: { info: ShardInfo }) {
                 br: <br />,
               }}
               values={{
-                i: upcommingIndex,
+                // The existing ordinal.2 means "Last shard" on three-landing days.
+                i: upcommingIndex === 2 && occurrences.length > 3 ? 'third' : upcommingIndex,
+                color: info.isRed ? 'red' : 'black',
                 landedSince: now.diff(upcomming.land, 'seconds').toFormat(t('durationFmts:hm')),
               }}
             />

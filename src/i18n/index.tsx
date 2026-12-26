@@ -17,6 +17,18 @@ i18n.use(initReactI18next).init({
   },
 });
 
+// The sheet only has three ordinals. Keep any translations added there in the future.
+for (const language of Object.keys(translations)) {
+  if (!i18n.hasResourceBundle(language, 'shard')) continue;
+  i18n.addResourceBundle(
+    language,
+    'shard',
+    { 'ordinal.third': '$t(shard:color.{{color}}) #3', 'ordinal.3': '$t(shard:color.{{color}}) #4' },
+    true,
+    false,
+  );
+}
+
 export default i18n;
 
 declare module 'i18next' {

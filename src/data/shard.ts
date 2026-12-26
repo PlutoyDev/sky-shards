@@ -139,7 +139,7 @@ export function getShardInfo(date: DateTime, override?: Override) {
     startFrom = startFrom.plus({ hours: today.endOf('day').isInDST ? -1 : 1 });
   }
   // Fixes for #92: inconsitent intervals
-  const occurrences = startOffsets.map((offset, i) => {
+  const occurrences = startOffsets.map(offset => {
     const start = startFrom.plus(offset);
     const land = start.plus(landOffset);
     const end = start.plus(endOffset);
@@ -151,7 +151,7 @@ export function getShardInfo(date: DateTime, override?: Override) {
     isRed,
     hasShard,
     offset: startOffsets[0],
-    lastEnd: occurrences[2].end,
+    lastEnd: occurrences[occurrences.length - 1].end,
     realm: realms[realmIdx],
     map,
     numVarient,
@@ -174,6 +174,7 @@ export function findNextShard(from: DateTime, opts: findShardOptions = {}): Shar
   if (hasShard && from < lastEnd && (!only || (only === 'red') === isRed)) {
     return info;
   } else {
-    return findNextShard(from.plus({ days: 1 }), { only });
+    const tomorrow = from.setZone('America/Los_Angeles').startOf('day').plus({ days: 1 });
+    return findNextShard(tomorrow, { only });
   }
 }

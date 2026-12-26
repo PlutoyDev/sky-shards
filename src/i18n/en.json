@@ -154,6 +154,8 @@
     "ordinal.0": "First shard",
     "ordinal.1": "Second shard",
     "ordinal.2": "Last shard",
+    "ordinal.third": "Third shard",
+    "ordinal.3": "Last shard",
     "memories.0": "Jellyfish",
     "memories.1": "Crab",
     "memories.2": "Manta",
