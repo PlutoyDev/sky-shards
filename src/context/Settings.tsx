@@ -12,10 +12,9 @@ Query: gsTrans=1, twelveHour=(true|false|system), lightMode=(true|false|system),
 import { useState, useCallback, createContext, useContext, useMemo } from 'react';
 import i18next from 'i18next';
 import { DateTime, Settings as LuxonSettings } from 'luxon';
+import { appZone, parseCalendarDate } from '../data/calendar';
 import useLegacyEffect from '../hooks/useLegacyEffect';
 import { languageCode } from '../i18n';
-
-const appZone = 'America/Los_Angeles';
 
 const relDateMap = {
   eytd: -2,
@@ -49,20 +48,8 @@ function parseOldUrl(url: URL): SettingsOld {
   if (pathname !== '/') {
     const [route, ...params] = pathname.split('/').slice(1);
     if (route === 'date') {
-      const [yearStr, monthStr, dayStr] = params;
-      const year = parseInt(yearStr.length === 2 ? `20${yearStr}` : yearStr, 10);
-      const month = monthStr ? parseInt(monthStr, 10) : 1;
-      const day = dayStr ? parseInt(dayStr, 10) : 1;
-      if (year && month && day) {
-        const date = DateTime.local(year, month, day, { zone: appZone });
-        if (date.isValid) {
-          if (date < DateTime.local(2022, 10, 1, { zone: appZone })) {
-            ret.date = DateTime.local(2022, 10, 1, { zone: appZone });
-          } else {
-            ret.date = date;
-          }
-        }
-      }
+      const date = parseCalendarDate(params);
+      if (date) ret.date = date;
     } else if (route in relDateMap) {
       const date = DateTime.local()
         .setZone(appZone)
@@ -124,16 +111,8 @@ function parseNewUrl(url: URL): SettingsNew {
         dateParts.unshift(yearLangOrRel);
       }
 
-      if (dateParts.length !== 0) {
-        // parse the dates
-        const [yearStr, monthStr, dayStr] = dateParts;
-        const year = parseInt(yearStr.length === 2 ? `20${yearStr}` : yearStr, 10);
-        const month = monthStr ? parseInt(monthStr, 10) : 1;
-        const day = dayStr ? parseInt(dayStr, 10) : 1;
-        if (year && month && day) {
-          ret.date = DateTime.local(year, month, day, { zone: appZone });
-        }
-      }
+      const date = parseCalendarDate(dateParts);
+      if (date) ret.date = date;
     }
   }
 

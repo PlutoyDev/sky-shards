@@ -6,6 +6,7 @@ import { DateTime } from 'luxon';
 import { Settings as LuxonSettings } from 'luxon';
 import { useModal } from '../../context/ModalContext';
 import { useSettings } from '../../context/Settings';
+import { firstShardDate } from '../../data/calendar';
 import { useRemoteConfig } from '../../data/remoteConfig';
 import { getShardInfo } from '../../data/shard';
 import useLegacyEffect from '../../hooks/useLegacyEffect';
@@ -91,10 +92,10 @@ export default function ShardCarousel() {
           dragElastic={0.8}
           dragMomentum={false}
           onDragEnd={(_, { offset, velocity }) => {
-            const swipe = offset.x > 0 ? -1 : 1;
+            const target = offset.x > 0 ? ytd : tmr;
             const swipePower = offset.x * velocity.x;
-            if (swipePower > 4000) {
-              setSettings({ date: date.plus({ days: Math.sign(swipe) }) });
+            if (swipePower > 4000 && target >= firstShardDate) {
+              setSettings({ date: target });
             }
           }}
           style={{ fontSize: `${fontSize}em` }}
@@ -139,17 +140,19 @@ export default function ShardCarousel() {
           )}
         </motion.main>
       </AnimatePresence>
-      <a
-        href={`/${lang}/${ytd.toFormat('yyyy/MM/dd')}`}
-        className='relative col-start-1 row-start-1 flex cursor-pointer flex-col-reverse items-center justify-center font-serif text-xs [writing-mode:vertical-rl] [@media_(min-height:_640px)]:xl:text-lg'
-        onClick={e => {
-          e.preventDefault();
-          setSettings({ date: ytd });
-        }}
-      >
-        <span>{t('navigation.rightwards')}</span>
-        <BsChevronRight className='m-0' strokeWidth={'0.1rem'} />
-      </a>
+      {ytd >= firstShardDate && (
+        <a
+          href={`/${lang}/${ytd.toFormat('yyyy/MM/dd')}`}
+          className='relative col-start-1 row-start-1 flex cursor-pointer flex-col-reverse items-center justify-center font-serif text-xs [writing-mode:vertical-rl] [@media_(min-height:_640px)]:xl:text-lg'
+          onClick={e => {
+            e.preventDefault();
+            setSettings({ date: ytd });
+          }}
+        >
+          <span>{t('navigation.rightwards')}</span>
+          <BsChevronRight className='m-0' strokeWidth={'0.1rem'} />
+        </a>
+      )}
       <a
         href={`/${lang}/${tmr.toFormat('yyyy/MM/dd')}`}
         className='relative col-start-3 row-start-1 flex cursor-pointer flex-col items-center justify-center font-serif text-xs [writing-mode:vertical-rl] [@media_(min-height:_640px)]:xl:text-lg'
