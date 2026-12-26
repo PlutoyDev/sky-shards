@@ -5,19 +5,20 @@ import { DateTime } from 'luxon';
 import { Settings as LuxonSettings } from 'luxon';
 import type { ModalProps } from '../../context/ModalContext';
 import { useSettings } from '../../context/Settings';
+import { appZone, firstShardDate } from '../../data/calendar';
 import { getShardInfo } from '../../data/shard';
 import type { ShardInfo } from '../../data/shard';
 
 export function DateSelectionModal({ hideModal }: ModalProps) {
   const { t } = useTranslation(['dateSelector', 'skyRealms', 'skyMaps']);
-  const today = DateTime.local({ zone: 'America/Los_Angeles' });
+  const today = DateTime.local({ zone: appZone });
 
   const { date: selectedDate, lang, numCols, setSettings } = useSettings();
 
   const navigateDay = useCallback((date: DateTime) => setSettings({ date }), [setSettings]);
   const [{ year, month }, setYearMonth] = useState(() => ({ year: selectedDate.year, month: selectedDate.month }));
 
-  const startOfMth = DateTime.local(year, month, 1, { zone: 'America/Los_Angeles' });
+  const startOfMth = DateTime.local(year, month, 1, { zone: appZone });
   const endOfMth = startOfMth.endOf('month');
   const daysInMonth = startOfMth.daysInMonth!;
 
@@ -86,6 +87,7 @@ export function DateSelectionModal({ hideModal }: ModalProps) {
             return (
               <button
                 key={`filler-start-${i}`}
+                disabled={date < firstShardDate}
                 className='btn btn-outline btn-xs h-full w-full text-white opacity-30 '
                 onClick={() => changeMonth(-1)}
               >
@@ -152,7 +154,11 @@ export function DateSelectionModal({ hideModal }: ModalProps) {
           <span className='swap-off'>{t('columnType.weekday')}</span>
         </button>
 
-        <button className='btn btn-primary btn-xs justify-self-end whitespace-nowrap' onClick={() => changeMonth(-1)}>
+        <button
+          className='btn btn-primary btn-xs justify-self-end whitespace-nowrap'
+          disabled={prevMonth < firstShardDate}
+          onClick={() => changeMonth(-1)}
+        >
           <BsChevronLeft />
           <span className='max-md:hidden'>{prevMonth.toLocaleString({ month: 'long', year: 'numeric' })}</span>
           <span className='md:hidden'>{prevMonth.toLocaleString({ month: 'short', year: '2-digit' })}</span>
