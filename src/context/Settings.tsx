@@ -12,6 +12,7 @@ Query: gsTrans=1, twelveHour=(true|false|system), lightMode=(true|false|system),
 import { useState, useCallback, createContext, useContext, useMemo } from 'react';
 import i18next from 'i18next';
 import { DateTime, Settings as LuxonSettings } from 'luxon';
+import { nextShardDate } from '../data/shard';
 import useLegacyEffect from '../hooks/useLegacyEffect';
 import { languageCode } from '../i18n';
 
@@ -352,6 +353,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [resolvedLocal, internalSetSettings] = useState<Required<SettingsNew>>(() => {
     const def = getDefault();
     const local = validifySettings(getLocalStorageSettings());
+    const { pathname } = window.location;
+    if (pathname === '/next' || pathname === '/next/') {
+      return { ...def, ...local, date: nextShardDate(DateTime.now()) };
+    }
     return { ...def, ...local };
   });
 

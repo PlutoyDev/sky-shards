@@ -163,6 +163,14 @@ export function getShardInfo(date: DateTime, override?: Override) {
 
 export type ShardInfo = ReturnType<typeof getShardInfo>;
 
+// The legacy /next link includes today until its final shard ends.
+export function nextShardDate(now: DateTime) {
+  const today = now.setZone('America/Los_Angeles').startOf('day');
+  const { hasShard, occurrences } = getShardInfo(today);
+  if (hasShard && occurrences.some(({ end }) => now < end)) return today;
+  return findNextShard(today.plus({ days: 1 })).date;
+}
+
 interface findShardOptions {
   only?: undefined | 'black' | 'red';
 }

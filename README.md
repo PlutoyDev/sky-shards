@@ -19,6 +19,7 @@ Languages will be downloaded into `src/i18n/locales.json` from Google Sheets whe
 Processed by [Setting Context](./src/context/Settings.tsx)
 
 - `/` - Today's Shard Eruption page
+- `/next` - Today's Shard Eruption page if a shard is still due or active, otherwise the next day with a shard
 - `/:lang` - Translation
   - Available languages are in [Google Sheet](https://docs.google.com/spreadsheets/d/16eSANTI310SY8uWjsjbxNBzyD-49hwF3OGYRkFPykoo/edit#gid=2102926823)
 - Relative day
