@@ -347,19 +347,22 @@ export function useSettings() {
   return settings;
 }
 
+function getUrlSettings() {
+  const url = new URL(window.location.href);
+  return validifySettings(isOldUrlFormat(url) ? parseOldUrl(url) : parseNewUrl(url));
+}
+
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [languageLoader, setLanguageLoader] = useState<LanguageLoader>(null);
   const [resolvedLocal, internalSetSettings] = useState<Required<SettingsNew>>(() => {
     const def = getDefault();
+    // The first history.replaceState uses local state before any settings have been edited.
+    def.date = getUrlSettings().date ?? def.date;
     const local = validifySettings(getLocalStorageSettings());
     return { ...def, ...local };
   });
 
-  const settings = useMemo(() => {
-    const url = new URL(window.location.href);
-    const parsed = validifySettings(isOldUrlFormat(url) ? parseOldUrl(url) : parseNewUrl(url));
-    return { ...resolvedLocal, ...parsed };
-  }, [resolvedLocal]);
+  const settings = useMemo(() => ({ ...resolvedLocal, ...getUrlSettings() }), [resolvedLocal]);
 
   useLegacyEffect(() => {}, [settings.lightMode, settings.timezone, settings.lang]);
 
